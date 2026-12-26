@@ -7,6 +7,7 @@
 !/.github/
 /docs/*
 !/docs/what-i-verified.md
+!/docs/permanent-fix.md
 !/docs/test-report.md
 /assets/*
 !/assets/philips-65oled873-oled-tpc.png
