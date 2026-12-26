@@ -4,7 +4,7 @@ My Philips OLED would dim the whole picture during scenes where the contrast did
 
 If that sounds familiar, here’s how to check whether disabling `OLED_TPC` makes a difference. All you need for this test is the remote. On my TV the setting went back to `Enable` after a restart.
 
-**Looking for the permanent fix?** I changed the display driver on my own TV. I’ve written up [what I changed and how I checked it](docs/what-i-verified.md). The longer story is [on my blog](https://scar.st/2026/10/09/philips-65oled873-dimming/). This repository contains documentation and photos. It doesn’t include firmware, a patch or an installer.
+**Looking for the permanent fix?** I changed the display driver on my own TV. I’ve written up [what I changed and how I checked it](docs/what-i-verified.md). The longer story is [on my blog](https://scar.st/2026/10/09/philips-65oled873-dimming/). There's also a [step-by-step account of the permanent change](docs/permanent-fix.md), including the one-byte driver patch. It leaves out the files and the flash step, so it's a map, not a recipe. This repository contains documentation and photos. It doesn’t include firmware, a patch or an installer.
 
 > [!WARNING]
 > **Before you open the factory menu:** Disabling TPC may increase the risk of permanent burn-in. Changing the wrong factory setting or installing incompatible firmware can leave your TV unable to start (bricked). It may need professional repair or replacement. Don’t proceed if you’re not prepared to accept that risk.

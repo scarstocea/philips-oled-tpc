@@ -33,4 +33,6 @@ The included menu photo is from before the modification. I don’t have a photo 
 
 I haven’t included a post-change FIFA result because I don’t have one to report. I also can’t tell you whether the change would survive a firmware update or how it’ll affect the panel over time.
 
+For the full sequence, the one-byte patch and the back-up and flash notes, see [making the change stick](permanent-fix.md).
+
 [Back to the remote test and risk notice](../README.md)
