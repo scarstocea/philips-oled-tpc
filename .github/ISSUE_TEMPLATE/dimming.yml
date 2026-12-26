@@ -1,0 +1,57 @@
+name: Dimming test report
+description: Report a Philips OLED menu or playback result, including a missing setting.
+title: "[Dimming] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Please read the README before trying the test. A report that you stopped without changing anything is useful too.
+        Keep it text only. No identifying details, logs, backups or firmware.
+  - type: input
+    id: model
+    attributes:
+      label: Full TV model including suffix
+      placeholder: "65OLED873/12"
+    validations:
+      required: true
+  - type: input
+    id: firmware
+    attributes:
+      label: TV software version
+      description: Enter unknown if you couldn't check. Do not include your serial number.
+      placeholder: "TPM171E_R.107.001.143.000"
+    validations:
+      required: true
+  - type: input
+    id: setting
+    attributes:
+      label: Exact menu label, position and original value
+      placeholder: "63. OLED TPC, Enable, or not found"
+  - type: dropdown
+    id: playback
+    attributes:
+      label: Did the same scene still dim after changing the menu setting?
+      options:
+        - "No, brightness stayed consistent"
+        - "Yes, it dimmed again"
+        - "It improved but still dimmed"
+        - "Unsure"
+        - "Not tested or setting missing"
+    validations:
+      required: true
+  - type: dropdown
+    id: restart
+    attributes:
+      label: What did the menu show after restarting the TV?
+      options:
+        - "Reverted to Enable"
+        - "Still showed Disable"
+        - "Other or unclear"
+        - "Not tested"
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: How did the two playbacks compare?
+      description: Include the source, picture mode, scene and the point where it dimmed. Mention any differences and whether you restored the original value.

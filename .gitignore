@@ -1,0 +1,18 @@
+# Only the public notes, issue form and three reviewed crops belong here.
+/*
+!/.gitignore
+!/README.md
+!/docs/
+!/assets/
+!/.github/
+/docs/*
+!/docs/what-i-verified.md
+!/docs/test-report.md
+/assets/*
+!/assets/philips-65oled873-oled-tpc.png
+!/assets/philips-65oled873-exit-factory.png
+!/assets/philips-65oled873-firmware.png
+/.github/*
+!/.github/ISSUE_TEMPLATE/
+/.github/ISSUE_TEMPLATE/*
+!/.github/ISSUE_TEMPLATE/dimming.yml
