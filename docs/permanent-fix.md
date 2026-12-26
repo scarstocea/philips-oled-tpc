@@ -83,20 +83,49 @@ applies, and a driver built for another panel or build is exactly how TVs get br
    and both hashes before and after, and that exactly one byte differed. I'm not shipping a
    script that does it — if you can't make this edit and check it yourself, don't flash it.
 
-6. **Back up first, then flash.** With a temporary root shell (see the yath project above),
-   I read the whole boot partition off the TV before changing anything:
+6. **Back up first.** All of this is from a temporary root shell on the TV (see the yath
+   project above — I'm not reproducing the root step here). Before touching anything, check
+   you're pointing at the right partition, then read the whole thing off and keep a copy on
+   your computer.
 
-   ```text
-   boot partition   /dev/mmcblk0p5   label "boot"   20 MiB (40960 blocks)   Android image
+   ```sh
+   # as root, on the TV. On mine the boot partition was /dev/mmcblk0p5.
+   cat /proc/partinfo | grep boot          # confirm which mmcblk0pN is labelled "boot"
+   cat /sys/class/block/mmcblk0p5/size      # expect 40960 (× 512 B = 20 MiB)
+   dd if=/dev/mmcblk0p5 bs=8 count=1        # expect it to start with ANDROID!
+   dd if=/dev/mmcblk0p5 of=/data/local/tmp/boot-original.img bs=1M
+   sha256sum /dev/mmcblk0p5 /data/local/tmp/boot-original.img   # the two hashes must match
    ```
 
-   I checked the partition was the one labelled `boot`, the right size, and a real Android
-   image (`ANDROID!` magic) before copying it, and I hashed the copy against the partition
-   so I knew the backup was good. **Keep that backup off the TV.** It's your only way back
-   if the flash goes wrong. Patching the `/dtv_driver.ko` inside that boot image and writing
-   it back is the step I'm deliberately not spelling out.
+   Pull `boot-original.img` to your computer and **keep it somewhere safe off the TV**. It is
+   your only way back if the flash goes wrong. Everything below assumes these checks passed
+   and the two hashes matched.
 
-7. **Check it held.** After flashing, the factory menu showed `OLED TPC` as `Disable`, and
+7. **Patch the driver inside the image, then flash it back.** The driver lives as
+   `/dtv_driver.ko` in the boot ramdisk, so you unpack the boot image, replace that one byte
+   (step 5) in the driver, repack, and write the result back:
+
+   ```sh
+   # on your computer: unpack, patch the single byte in dtv_driver.ko, repack.
+   # use the same boot-image tools you used to read it; the one byte is at the
+   # file offset in step 5, and only that byte changes.
+
+   # then, as root on the TV, with the patched image pushed to /data/local/tmp:
+   sha256sum /data/local/tmp/boot-patched.img       # sanity-check it's the file you built
+   dd if=/data/local/tmp/boot-patched.img of=/dev/mmcblk0p5 bs=1M
+   sync
+   ```
+
+   > [!CAUTION]
+   > The `dd ... of=/dev/mmcblk0p5` line is the one that can brick the TV. Writing the wrong
+   > file, the wrong partition, or an image built for another TV can leave it dead. Only run
+   > it if every check above passed and you have the untouched `boot-original.img` saved
+   > elsewhere. To undo the change, flash that original back the same way.
+
+   I'm not shipping the unpack/repack step as a script on purpose — if you can't do that part
+   and verify the one-byte change yourself, you shouldn't be running the `dd` that writes it.
+
+8. **Check it held.** After flashing, the factory menu showed `OLED TPC` as `Disable`, and
    it stayed `Disable` through a manual restart and a cold boot. I replayed a dark scene
    where the TV used to dim and the brightness held. I can't tell you how it behaves over
    years, after a firmware update, or on standby/wake — those you'd have to watch yourself.

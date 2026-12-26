@@ -4,7 +4,13 @@ My Philips OLED would dim the whole picture during scenes where the contrast did
 
 If that sounds familiar, here’s how to check whether disabling `OLED_TPC` makes a difference. All you need for this test is the remote. On my TV the setting went back to `Enable` after a restart.
 
-**Looking for the permanent fix?** I changed the display driver on my own TV. I’ve written up [what I changed and how I checked it](docs/what-i-verified.md). The longer story is [on my blog](https://scar.st/2026/10/09/philips-65oled873-dimming/). There's also a [step-by-step account of the permanent change](docs/permanent-fix.md), including the one-byte driver patch. It leaves out the files and the flash step, so it's a map, not a recipe. This repository contains documentation and photos. It doesn’t include firmware, a patch or an installer.
+There are two parts here. **Part 1** is a safe test you can do with the remote in a
+minute. **Part 2** is what I did to make it stick for good — changing the TV's display
+driver — and it can brick your TV. Most people want Part 1. The longer story is [on my
+blog](https://scar.st/2026/10/09/philips-65oled873-dimming/).
+
+This repository is documentation and photos only. It does not include any firmware, the
+display driver, a patch or an installer.
 
 > [!WARNING]
 > **Before you open the factory menu:** Disabling TPC may increase the risk of permanent burn-in. Changing the wrong factory setting or installing incompatible firmware can leave your TV unable to start (bricked). It may need professional repair or replacement. Don’t proceed if you’re not prepared to accept that risk.
@@ -22,7 +28,7 @@ If that sounds familiar, here’s how to check whether disabling `OLED_TPC` make
 
 [See the model and firmware on my TV](assets/philips-65oled873-firmware.png). I haven’t tested other models or firmware versions.
 
-## Try the same scene twice
+## Part 1 — try the same scene twice
 
 1. **Watch the scene first.** Play a scene where the screen usually dims. Note the starting timestamp and the point where it gets dim. Keep the input, picture mode and room lighting the same for the second run.
 2. **Open the factory menu.** On the remote, press `Home -> 1 -> 9 -> 9 -> 9 -> Back` in sequence.
@@ -44,6 +50,18 @@ The photo shows the **original** setting. I left `OLED CPC` and `OLED LEA` alone
 | It still says `Disable` | Replay the scene again. One restart tells you what happened on this firmware, not what’ll happen after an update. |
 
 **To undo the menu test:** open the same menu, restore the value you wrote down for `OLED TPC`, select `EXIT_FACTORY` and press `OK`. Reopen the menu to check the value. This only reverses the menu change. It won’t undo a firmware modification. If the TV won’t start or you’re unsure what changed, stop and contact Philips or a qualified TV repair technician.
+
+## Part 2 — making it permanent (advanced, can brick your TV)
+
+The menu test forgets itself on every restart. To stop the dimming for good I changed one
+byte in the TV's display driver so it always keeps TPC off. This is the dangerous part:
+writing to the boot partition can leave the TV unable to start, and it voids your warranty.
+
+The full account — finding the switch in the driver, the exact one-byte patch, and the
+back-up and flash commands I used — is in **[making the change stick](docs/permanent-fix.md)**.
+It deliberately leaves out the firmware, the root step and the Philips files; you work from
+the copies on your own TV. It's a map, not a push-button recipe. If you can't fill in the
+gaps yourself, that's the sign to stop at Part 1.
 
 ## Share a result
 
